@@ -34,11 +34,7 @@ export class InvalidArgumentError extends CommanderError {
    */
   constructor(message: string);
 }
-
-/** @deprecated since v8, instead use InvalidArgumentError */
-export const InvalidOptionArgumentError: typeof InvalidArgumentError;
-/** @deprecated since v8, instead use InvalidArgumentError */
-export type InvalidOptionArgumentError = InvalidArgumentError;
+export { InvalidArgumentError as InvalidOptionArgumentError };
 
 export interface ErrorOptions {
   // optional parameter for error()
@@ -764,6 +760,7 @@ export class Command {
    *
    * @returns `this` command for chaining
    */
+  /** @deprecated since v15 */
   combineFlagAndOptionalValue(combine?: boolean): this;
 
   /**

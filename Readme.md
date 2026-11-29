@@ -1,11 +1,11 @@
 # Commander.js
 
 [![Build Status](https://github.com/tj/commander.js/workflows/build/badge.svg)](https://github.com/tj/commander.js/actions?query=workflow%3A%22build%22)
-[![NPM Version](http://img.shields.io/npm/v/commander.svg?style=flat)](https://www.npmjs.org/package/commander)
+[![NPM Version](https://img.shields.io/npm/v/commander.svg?style=flat)](https://www.npmjs.org/package/commander)
 [![NPM Downloads](https://img.shields.io/npm/dm/commander.svg?style=flat)](https://npmcharts.com/compare/commander?minimal=true)
 [![Install Size](https://packagephobia.now.sh/badge?p=commander)](https://packagephobia.now.sh/result?p=commander)
 
-The complete solution for [node.js](http://nodejs.org) command-line interfaces.
+The complete solution for [node.js](https://nodejs.org) command-line interfaces.
 
 Read this in other languages: English | [简体中文](./Readme_zh-CN.md)
 
@@ -365,7 +365,8 @@ Example file: [options-variadic.js](./examples/options-variadic.js)
 ```js
 program
   .option('-n, --number <numbers...>', 'specify numbers')
-  .option('-l, --letter [letters...]', 'specify letters');
+  .option('-l, --letter [letters...]', 'specify letters')
+  .argument('[operand]');
 
 program.parse();
 
@@ -378,10 +379,10 @@ $ collect -n 1 2 3 --letter a b c
 Options:  { number: [ '1', '2', '3' ], letter: [ 'a', 'b', 'c' ] }
 Remaining arguments:  []
 $ collect --letter=A -n80 operand
-Options:  { number: [ '80' ], letter: [ 'A' ] }
+Options:  { letter: [ 'A' ], number: [ '80' ] }
 Remaining arguments:  [ 'operand' ]
 $ collect --letter -n 1 -n 2 3 -- operand
-Options:  { number: [ '1', '2', '3' ], letter: true }
+Options:  { letter: true, number: [ '1', '2', '3' ] }
 Remaining arguments:  [ 'operand' ]
 ```
 
@@ -668,7 +669,7 @@ Example file: [action-this.js](./examples/action-this.js)
 program
   .command('serve')
   .argument('<script>')
-  .option('-p, --port <number>', 'port number', 80)
+  .option('-p, --port <number>', 'port number', '80')
   .action(function() {
     console.error('Run script %s on port %s', this.args[0], this.opts().port);
   });
@@ -1054,7 +1055,7 @@ You can enable `--harmony` option in two ways:
 
 An executable subcommand is launched as a separate child process.
 
-If you are using the node inspector for [debugging](https://nodejs.org/en/docs/guides/debugging-getting-started/) executable subcommands using `node --inspect` et al.,
+If you are using the node inspector for [debugging](https://nodejs.org/en/learn/getting-started/debugging) executable subcommands using `node --inspect` et al.,
 the inspector port is incremented by 1 for the spawned subcommand.
 
 If you are using VSCode to debug executable subcommands you need to set the `"autoAttachChildProcesses": true` flag in your `launch.json` configuration.

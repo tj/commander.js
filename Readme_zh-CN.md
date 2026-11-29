@@ -1,11 +1,11 @@
 # Commander.js
 
 [![Build Status](https://github.com/tj/commander.js/workflows/build/badge.svg)](https://github.com/tj/commander.js/actions?query=workflow%3A%22build%22)
-[![NPM Version](http://img.shields.io/npm/v/commander.svg?style=flat)](https://www.npmjs.org/package/commander)
+[![NPM Version](https://img.shields.io/npm/v/commander.svg?style=flat)](https://www.npmjs.org/package/commander)
 [![NPM Downloads](https://img.shields.io/npm/dm/commander.svg?style=flat)](https://npmcharts.com/compare/commander?minimal=true)
 [![Install Size](https://packagephobia.now.sh/badge?p=commander)](https://packagephobia.now.sh/result?p=commander)
 
-完整的 [node.js](http://nodejs.org) 命令行解决方案。
+完整的 [node.js](https://nodejs.org) 命令行解决方案。
 
 使用其他语言阅读：[English](./Readme.md) | 简体中文
 
@@ -347,7 +347,8 @@ error: required option '-c, --cheese <type>' not specified
 ```js
 program
   .option('-n, --number <numbers...>', 'specify numbers')
-  .option('-l, --letter [letters...]', 'specify letters');
+  .option('-l, --letter [letters...]', 'specify letters')
+  .argument('[operand]');
 
 program.parse();
 
@@ -360,10 +361,10 @@ $ collect -n 1 2 3 --letter a b c
 Options:  { number: [ '1', '2', '3' ], letter: [ 'a', 'b', 'c' ] }
 Remaining arguments:  []
 $ collect --letter=A -n80 operand
-Options:  { number: [ '80' ], letter: [ 'A' ] }
+Options:  { letter: [ 'A' ], number: [ '80' ] }
 Remaining arguments:  [ 'operand' ]
 $ collect --letter -n 1 -n 2 3 -- operand
-Options:  { number: [ '1', '2', '3' ], letter: true }
+Options:  { letter: true, number: [ '1', '2', '3' ] }
 Remaining arguments:  [ 'operand' ]
 ```
 
@@ -626,7 +627,7 @@ program
 program
   .command('serve')
   .argument('<script>')
-  .option('-p, --port <number>', 'port number', 80)
+  .option('-p, --port <number>', 'port number', '80')
   .action(function() {
     console.error('Run script %s on port %s', this.args[0], this.opts().port);
   });
@@ -981,7 +982,7 @@ const program = createCommand();
 
 一个可执行的子命令会作为单独的子进程执行。
 
-如果使用 node inspector 的`node -inspect`等命令来[调试](https://nodejs.org/en/docs/guides/debugging-getting-started/)可执行命令，对于生成的子命令，inspector 端口会递增 1。
+如果使用 node inspector 的`node --inspect`等命令来[调试](https://nodejs.org/en/learn/getting-started/debugging)可执行命令，对于生成的子命令，inspector 端口会递增 1。
 
 如果想使用 VSCode 调试，则需要在`launch.json`配置文件里设置`"autoAttachChildProcesses": true`。
 
