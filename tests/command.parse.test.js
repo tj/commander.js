@@ -33,6 +33,66 @@ describe('Command.parse()', () => {
       assert.deepEqual(program.args, ['user']);
     });
 
+    test('when no args and electron running as node then use process.argv and app/script/args', () => {
+      const program = new commander.Command();
+      program.argument('[args...]');
+      const holdArgv = process.argv;
+      const holdEnv = process.env.ELECTRON_RUN_AS_NODE;
+      const holdDefaultApp = process.defaultApp;
+      try {
+        process.versions.electron = '1.2.3';
+        process.env.ELECTRON_RUN_AS_NODE = '1';
+        process.defaultApp = undefined;
+        process.argv = 'electron script.js user'.split(' ');
+        program.parse();
+        assert.deepEqual(program.args, ['user']);
+        assert.equal(program.name(), 'script');
+      } finally {
+        delete process.versions.electron;
+        if (holdEnv === undefined) delete process.env.ELECTRON_RUN_AS_NODE;
+        else process.env.ELECTRON_RUN_AS_NODE = holdEnv;
+        process.defaultApp = holdDefaultApp;
+        process.argv = holdArgv;
+      }
+    });
+
+    test('when no args and electron running as node with default app then use process.argv and app/script/args', () => {
+      const program = new commander.Command();
+      program.argument('[args...]');
+      const holdArgv = process.argv;
+      const holdEnv = process.env.ELECTRON_RUN_AS_NODE;
+      const holdDefaultApp = process.defaultApp;
+      try {
+        process.versions.electron = '1.2.3';
+        process.env.ELECTRON_RUN_AS_NODE = '1';
+        process.defaultApp = true;
+        process.argv = 'electron script.js user'.split(' ');
+        program.parse();
+        assert.deepEqual(program.args, ['user']);
+        assert.equal(program.name(), 'script');
+      } finally {
+        delete process.versions.electron;
+        if (holdEnv === undefined) delete process.env.ELECTRON_RUN_AS_NODE;
+        else process.env.ELECTRON_RUN_AS_NODE = holdEnv;
+        process.defaultApp = holdDefaultApp;
+        process.argv = holdArgv;
+      }
+    });
+
+    test('when args from "electron" and electron running as node then still app/args', () => {
+      const program = new commander.Command();
+      program.argument('[args...]');
+      const holdEnv = process.env.ELECTRON_RUN_AS_NODE;
+      try {
+        process.env.ELECTRON_RUN_AS_NODE = '1';
+        program.parse('customApp user'.split(' '), { from: 'electron' });
+        assert.deepEqual(program.args, ['user']);
+      } finally {
+        if (holdEnv === undefined) delete process.env.ELECTRON_RUN_AS_NODE;
+        else process.env.ELECTRON_RUN_AS_NODE = holdEnv;
+      }
+    });
+
     test('when args then app/script/args', () => {
       const program = new commander.Command();
       program.argument('[args...]');
