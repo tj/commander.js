@@ -962,7 +962,7 @@ program.on('option:verbose', function () {
 
 ### .parse() and .parseAsync()
 
-Call with no parameters to parse `process.argv`. Detects Electron and special node options like `node --eval`. Easy mode!
+Call with no parameters to parse `process.argv`. Detects Electron and special node options like `node --eval`. Easy mode! (An Electron process running with `ELECTRON_RUN_AS_NODE` set is treated as plain Node.)
 
 Or, call with an array of strings to parse, and optionally where the user arguments start by specifying where the arguments are `from`:
 
