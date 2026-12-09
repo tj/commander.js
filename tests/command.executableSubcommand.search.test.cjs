@@ -80,6 +80,21 @@ describe('executable subcommand search behaviour', () => {
 
       assert.equal(existsSpy.mock.callCount() > 0, true);
     });
+
+    test('when relative executableDir and no script arg then throw', (t) => {
+      const { existsSpy, spawnSpy } = makeSpies(t, () => false);
+      const program = new commander.Command();
+      program._checkForMissingExecutable = () => {}; // suppress error, call mocked spawn
+      program.name('pm');
+      program.executableDir('subcommands');
+      program.command('sub', 'executable description');
+
+      assert.throws(() => program.parse(['sub'], { from: 'user' }), {
+        message: /relative executableDir 'subcommands'/,
+      });
+      assert.equal(existsSpy.mock.callCount(), 0);
+      assert.equal(spawnSpy.mock.callCount(), 0);
+    });
   });
 
   // We always use node on Windows, and don't spawn executable as the command (which may be a feature or a shortcoming!?).
