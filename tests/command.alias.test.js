@@ -68,6 +68,11 @@ describe('Command aliases using .alias() and .aliases()', () => {
     assert.equal(program.alias(), alias);
   });
 
+  test('when no alias set then get undefined', () => {
+    const program = new commander.Command();
+    assert.equal(program.alias(), undefined);
+  });
+
   test('when set aliases then can get aliases', () => {
     const program = new commander.Command();
     const aliases = ['a', 'b'];
@@ -80,6 +85,11 @@ describe('Command aliases using .alias() and .aliases()', () => {
     const alias = 'abcde';
     program.command('external', 'external command').alias(alias);
     assert.equal(program.commands[0].alias(), alias);
+  });
+
+  test('when no aliases set then get empty array', () => {
+    const program = new commander.Command();
+    assert.deepEqual(program.aliases(), []);
   });
 });
 
