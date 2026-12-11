@@ -1,11 +1,12 @@
 import * as commander from '../index.js';
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
+import { createTestCommand } from './testHelpers.js';
 
-// The changes to parsing for positional options are subtle, and took extra care to work with
+// The changes to parsing for postponing option processing are subtle, and took extra care to work with
 // implicit help and default commands. Lots of tests.
 
-describe('positional options using Command.passThroughOptions() and Command.enablePositionalOptions()', () => {
+describe('positional option variations', () => {
   describe('program with passThrough', () => {
     function makeProgram() {
       const program = new commander.Command();
@@ -76,10 +77,7 @@ describe('positional options using Command.passThroughOptions() and Command.enab
   describe('program with positionalOptions and subcommand', () => {
     function makeProgram() {
       const program = new commander.Command();
-      program
-        .enablePositionalOptions()
-        .option('-s, --shared <value>')
-        .argument('<args...>');
+      program.option('-s, --shared <value>').argument('<args...>');
       const sub = program
         .command('sub')
         .argument('[arg]')
@@ -155,7 +153,6 @@ describe('positional options using Command.passThroughOptions() and Command.enab
     function makeProgram() {
       const program = new commander.Command();
       program
-        .enablePositionalOptions()
         .option('-s, --shared')
         .option('-g, --global')
         .argument('<args...>');
@@ -225,10 +222,7 @@ describe('positional options using Command.passThroughOptions() and Command.enab
   describe('subcommand with passThrough', () => {
     function makeProgram() {
       const program = new commander.Command();
-      program
-        .enablePositionalOptions()
-        .option('-s, --shared <value>')
-        .argument('<args...>');
+      program.option('-s, --shared <value>').argument('<args...>');
       const sub = program
         .command('sub')
         .passThroughOptions()
@@ -299,7 +293,6 @@ describe('positional options using Command.passThroughOptions() and Command.enab
   describe('default command with passThrough', () => {
     function makeProgram() {
       const program = new commander.Command();
-      program.enablePositionalOptions();
       const sub = program
         .command('sub', { isDefault: true })
         .passThroughOptions()
@@ -346,7 +339,6 @@ describe('positional options using Command.passThroughOptions() and Command.enab
     function makeProgram() {
       const program = new commander.Command();
       program
-        .enablePositionalOptions()
         .option('-g, --global')
         .argument('<args...>')
         .action(() => {});
@@ -373,28 +365,6 @@ describe('positional options using Command.passThroughOptions() and Command.enab
       const { program } = makeProgram();
       program.parse(['foo', 'sub', '--global'], { from: 'user' });
       assert.equal(program.opts().global, true);
-    });
-  });
-
-  // ------------------------------------------------------------------------------
-
-  describe('broken passThrough', () => {
-    test('when program not positional and turn on passThroughOptions in subcommand then error', () => {
-      const program = new commander.Command();
-      const sub = program.command('sub');
-
-      assert.throws(() => {
-        sub.passThroughOptions();
-      }, /passThroughOptions cannot be used for 'sub' without turning on enablePositionalOptions/);
-    });
-
-    test('when program not positional and add subcommand with passThroughOptions then error', () => {
-      const program = new commander.Command();
-      const sub = new commander.Command('sub').passThroughOptions();
-
-      assert.throws(() => {
-        program.addCommand(sub);
-      }, /passThroughOptions cannot be used for 'sub' without turning on enablePositionalOptions/);
     });
   });
 
@@ -458,7 +428,7 @@ describe('positional options using Command.passThroughOptions() and Command.enab
 
     test('when positionalOptions and unknown option then known options then known option parsed', () => {
       const program = new commander.Command();
-      program.enablePositionalOptions().allowUnknownOption().option('--debug');
+      program.allowUnknownOption().option('--debug');
       program.argument('[args...]');
 
       program.parse(['--unknown', '--debug'], { from: 'user' });
@@ -501,36 +471,31 @@ describe('positional options using Command.passThroughOptions() and Command.enab
 
   // ------------------------------------------------------------------------------
 
-  describe('enablePositionalOptions(xxx) and shared option after subcommand', () => {
+  describe('enablePositionalOptions() and subcommand', () => {
     function makeProgram() {
-      const program = new commander.Command();
+      const program = createTestCommand();
       program.option('-d, --debug');
-      const sub = program.command('sub').option('-d, --debug');
+      const sub = program.command('sub');
       return { program, sub };
     }
 
-    test('when enablePositionalOptions() then option parsed by subcommand', () => {
+    test('when global option before subcommand then option recognised', () => {
       const { program, sub } = makeProgram();
       program.enablePositionalOptions();
-      program.parse(['sub', '--debug'], { from: 'user' });
-      assert.equal(sub.opts().debug, true);
-      assert.equal(program.opts().debug, undefined);
+      program.parse(['--debug', 'sub'], { from: 'user' });
+      assert.equal(program.opts().debug, true);
     });
 
-    test('when enablePositionalOptions(true) then option parsed by subcommand', () => {
+    test('when global option after subcommand then option not recognised', () => {
       const { program, sub } = makeProgram();
-      program.enablePositionalOptions(true);
-      program.parse(['sub', '--debug'], { from: 'user' });
-      assert.equal(sub.opts().debug, true);
-      assert.equal(program.opts().debug, undefined);
-    });
-
-    test('when enablePositionalOptions(false) then option parsed by subcommand, because leaf before global', () => {
-      const { program, sub } = makeProgram();
-      program.enablePositionalOptions(false);
-      program.parse(['sub', '--debug'], { from: 'user' });
-      assert.equal(sub.opts().debug, true);
-      assert.equal(program.opts().debug, undefined);
+      program.enablePositionalOptions().exitOverride();
+      sub.exitOverride();
+      assert.throws(
+        () => {
+          program.parse(['sub', '--debug'], { from: 'user' });
+        },
+        { code: 'commander.unknownOption' },
+      );
     });
   });
 });

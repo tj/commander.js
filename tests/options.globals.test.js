@@ -7,12 +7,12 @@ import assert from 'node:assert/strict';
 
 // Options now matched left to right with leaf to root, before Commander 15 it was root to leaf in multiple passes of left to right.
 
-function makeProgramWithGlobalOption() {
+function makeProgramWithGlobalOption(cmdOptions) {
   const program = new Command();
   program
     .option('-g, --global', 'global option')
     .option('-c, --clash-on-root', 'clash option on root');
-  const sub = program.command('sub');
+  const sub = program.command('sub', cmdOptions);
   sub
     .option('-l, --local', 'local option')
     .option('-c, --clash-on-leaf', 'clash option on leaf')
@@ -81,5 +81,49 @@ describe('handling of global options and subcommands', () => {
     assert.deepEqual(sub.opts().variadicOnLeaf, ['VALUE1', 'VALUE2']);
     assert.equal(program.opts().global, true);
     assert.deepEqual(sub.args, ['ARG']);
+  });
+
+  describe('default command with global option', () => {
+    // Not doing everything, but there are some new special cases.
+
+    test('when global used then recognised', () => {
+      const { program, sub } = makeProgramWithGlobalOption({ isDefault: true });
+      program.parse(['--global'], { from: 'user' });
+      assert.equal(program.opts().global, true);
+    });
+
+    test('when clashing option used early then recognised as global option', () => {
+      // This is a slight surprise, but we don't discover we are using the default subcommand until later in the arguments!
+      const { program, sub } = makeProgramWithGlobalOption({ isDefault: true });
+      program.parse(['-c'], { from: 'user' });
+      assert.equal(program.opts().clashOnRoot, true);
+      assert.equal(sub.opts().clashOnLeaf, undefined);
+    });
+
+    test('when clashing option used after local option then recognised as local option', () => {
+      const { program, sub } = makeProgramWithGlobalOption({ isDefault: true });
+      program.parse(['--local', '-c'], { from: 'user' });
+      assert.equal(sub.opts().local, true);
+      assert.equal(program.opts().clashOnRoot, undefined);
+      assert.equal(sub.opts().clashOnLeaf, true);
+    });
+
+    test('when clashing option used after operand then recognised as local option', () => {
+      const { program, sub } = makeProgramWithGlobalOption({ isDefault: true });
+      program.parse(['ARG', '-c'], { from: 'user' });
+      assert.equal(program.opts().clashOnRoot, undefined);
+      assert.equal(sub.opts().clashOnLeaf, true);
+      assert.deepEqual(sub.args, ['ARG']);
+    });
+
+    test('when global option and operand after leaf option with optional value then leaf option set to true', () => {
+      const { program, sub } = makeProgramWithGlobalOption({ isDefault: true });
+      program.parse(['--optional-on-leaf', '--global', 'ARG'], {
+        from: 'user',
+      });
+      assert.equal(sub.opts().optionalOnLeaf, true);
+      assert.equal(program.opts().global, true);
+      assert.deepEqual(sub.args, ['ARG']);
+    });
   });
 });
