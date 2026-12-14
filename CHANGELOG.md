@@ -8,6 +8,21 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 <!-- markdownlint-disable MD024 -->
 <!-- markdownlint-disable MD004 -->
 
+## [16.0.0-0] (2026-12-15)
+
+Prerelease to test npm trusted publishing setup.
+
+### Changed
+
+- *Breaking:* preserve option terminator in subcommand arguments until subcommand parsing, so passed to external subcommand ([#2577])
+- *Breaking:* throw an exception for a relative cmd.executableDir() that can not be resolved against script location during parsing ([#2706])
+
+### Fixed
+
+- extend electron argument detection to cover more special modes, such as `ELECTRON_RUN_AS_NODE` ([#2609])
+- add `undefined` to return type of `cmd.alias()`, which happens when no alias is set ([#2707])
+
+
 ## [15.1.0] (2026-11-07)
 
 ### Fixed
@@ -1523,6 +1538,8 @@ program
 [#2475]: https://github.com/tj/commander.js/pull/2475
 [#2544]: https://github.com/tj/commander.js/pull/2544
 [#2561]: https://github.com/tj/commander.js/pull/2561
+[#2577]: https://github.com/tj/commander.js/pull/2577
+[#2609]: https://github.com/tj/commander.js/pull/2609
 [#2615]: https://github.com/tj/commander.js/pull/2615
 [#2630]: https://github.com/tj/commander.js/pull/2630
 [#2636]: https://github.com/tj/commander.js/pull/2636
@@ -1531,6 +1548,8 @@ program
 [#2653]: https://github.com/tj/commander.js/pull/2653
 [#2660]: https://github.com/tj/commander.js/pull/2660
 [#2661]: https://github.com/tj/commander.js/pull/2661
+[#2706]: https://github.com/tj/commander.js/pull/2706
+[#2707]: https://github.com/tj/commander.js/pull/2707
 
 <!-- Referenced in 5.x -->
 [#1]: https://github.com/tj/commander.js/issues/1
@@ -1610,6 +1629,7 @@ program
 [#1028]: https://github.com/tj/commander.js/pull/1028
 
 [Unreleased]: https://github.com/tj/commander.js/compare/master...develop
+[16.0.0-0]: https://github.com/tj/commander.js/compare/v15.1.0...v16.0.0-0
 [15.1.0]: https://github.com/tj/commander.js/compare/v15.0.0...v15.1.0
 [15.0.0]: https://github.com/tj/commander.js/compare/v14.0.3...v15.0.0
 [15.0.0-0]: https://github.com/tj/commander.js/compare/v14.0.3...v15.0.0-0
