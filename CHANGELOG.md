@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 <!-- markdownlint-disable MD024 -->
 <!-- markdownlint-disable MD004 -->
 
-## [16.0.0-0] (2026-12-15)
+## [16.0.0-alpha.0] (2026-12-15)
 
 Prerelease to test npm trusted publishing setup.
 
@@ -1629,7 +1629,7 @@ program
 [#1028]: https://github.com/tj/commander.js/pull/1028
 
 [Unreleased]: https://github.com/tj/commander.js/compare/master...develop
-[16.0.0-0]: https://github.com/tj/commander.js/compare/v15.1.0...v16.0.0-0
+[16.0.0-alpha.0]: https://github.com/tj/commander.js/compare/v15.1.0...v16.0.0-alpha.0
 [15.1.0]: https://github.com/tj/commander.js/compare/v15.0.0...v15.1.0
 [15.0.0]: https://github.com/tj/commander.js/compare/v14.0.3...v15.0.0
 [15.0.0-0]: https://github.com/tj/commander.js/compare/v14.0.3...v15.0.0-0
