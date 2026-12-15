@@ -26,7 +26,7 @@ jobs:
       with:
         package-manager-cache: false  # never use caching in release builds
         node-version: 26.x
-    # Prereleases (e.g. 16.0.0-0) are tagged "next". Otherwise do not specify the tag, so npm
+    # Prereleases (e.g. 16.0.0-alpha.0) are tagged "next". Otherwise do not specify the tag, so npm
     # defaults to "latest" and fails if the version is older than the current latest.
     - name: Stage publish
       run: |
