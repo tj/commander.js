@@ -375,12 +375,12 @@ Remaining arguments:  [ 'operand' ]
 `.version()`方法可以设置版本，其默认选项为`-V`和`--version`，设置了版本后，命令行会输出当前的版本号。
 
 ```js
-program.version('0.0.1');
+program.version('0.8.0');
 ```
 
 ```console
-$ ./examples/pizza -V
-0.0.1
+$ node examples/string-util.js -V
+0.8.0
 ```
 
 版本选项也支持自定义设置选项名称，可以在`.version()`方法里再传递一些参数（长选项名称、描述信息），用法与`.option()`方法类似。

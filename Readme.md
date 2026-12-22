@@ -393,12 +393,12 @@ For information about possible ambiguous cases, see [options taking varying argu
 The optional `.version()` method adds handling for displaying the command version. The default option flags are `-V` and `--version`. When used, the command prints the version number and exits.
 
 ```js
-program.version('0.0.1');
+program.version('0.8.0');
 ```
 
 ```console
-$ ./examples/pizza -V
-0.0.1
+$ node examples/string-util.js -V
+0.8.0
 ```
 
 You may change the flags and description by passing additional parameters to the `.version()` method, using
