@@ -277,4 +277,14 @@ describe('Command methods that should return this for chaining', () => {
     const result = program.optionsGroup('Options:');
     assert.equal(result, program);
   });
+
+  test('when call usePackageJson() then returns this', () => {
+    const program = new Command();
+    const result = program.usePackageJson({
+      name: 'my-app',
+      version: '1.0.0',
+      description: 'my description',
+    });
+    assert.equal(result, program);
+  });
 });

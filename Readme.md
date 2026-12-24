@@ -33,9 +33,10 @@ Read this in other languages: English | [简体中文](./Readme_zh-CN.md)
     - [Custom help](#custom-help)
     - [Display help after errors](#display-help-after-errors)
     - [Display help from code](#display-help-from-code)
-    - [.name](#name)
-    - [.usage](#usage)
-    - [.description and .summary](#description-and-summary)
+    - [.name()](#name)
+    - [.usage()](#usage)
+    - [.description() and .summary()](#description-and-summary)
+    - [.usePackageJson()](#usepackagejson)
     - [.helpOption(flags, description)](#helpoptionflags-description)
     - [.helpCommand()](#helpcommand)
     - [Help Groups](#help-groups)
@@ -860,7 +861,7 @@ error: unknown option '--hepl'
 
 `.helpInformation()`: get the built-in command help information as a string for processing or displaying yourself.
 
-### .name
+### .name()
 
 The command name appears in the help, and is also used for locating stand-alone executable subcommands.
 
@@ -876,7 +877,7 @@ const pm = new Command('pm');
 Subcommands get a name when specified using `.command()`. If you create the subcommand yourself to use with `.addCommand()`,
 then set the name using `.name()` or in the `Command` constructor.
 
-### .usage
+### .usage()
 
 This allows you to customise the usage description in the first line of the help. Given:
 
@@ -892,7 +893,7 @@ The help will start with:
 Usage: my-command [global options] command
 ```
 
-### .description and .summary
+### .description() and .summary()
 
 The description appears in the help for the command. You can optionally supply a shorter
 summary to use when listed as a subcommand of the program.
@@ -904,6 +905,17 @@ program
   .description(`Make a copy of the current project.
 This may require additional disk space.
   `);
+```
+
+### .usePackageJson()
+
+You can set the command name, version, and description from `package.json`. Pass the path of the directory containing `package.json`,
+or an object with the desired properties.
+
+Does not overwrite existing values from `.name()`, `.version()`, or `.description()`. So if you want custom version flags then call `.version()` before `.usePackageJson()`.
+
+```js
+program.usePackageJson(path.join(import.meta.dirname, '..'));
 ```
 
 ### .helpOption(flags, description)
