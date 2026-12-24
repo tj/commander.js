@@ -397,6 +397,28 @@ export class Command {
   version(): string | undefined;
 
   /**
+   * Read package name, version, and description from package.json. Pass
+   * either the target directory string, or an object with desired properties.
+   *
+   * Does not overwrite existing values from .name(), .version(), .description()
+   *
+   * @example
+   * program.usePackageJson(path.join(import.meta.dirname, '..'));
+   * // or
+   * program.usePackageJson(packageJsonObj);
+   */
+  usePackageJson(
+    source:
+      | string
+      | {
+          name?: string;
+          bin?: string | Record<string, string>;
+          version?: string;
+          description?: string;
+        },
+  ): this;
+
+  /**
    * Define a command, implemented using an action handler.
    *
    * @remarks
