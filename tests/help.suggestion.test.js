@@ -1,6 +1,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { Command, Option } from '../index.js';
+import { suggestSimilar } from '../lib/suggestSimilar.js';
 
 // Note: setting up shared command configuration in getSuggestion,
 // and looking for possible subcommand 'sub'.
@@ -259,5 +260,22 @@ describe('Command.showSuggestionAfterError()', () => {
     program.command('sub');
     const suggestion = getSuggestion(program, ['sub', '--hepl']);
     assert.equal(suggestion, '--help');
+  });
+
+  test('when searching options with non-option candidates then do not slice or fabricate suggestions', () => {
+    assert.equal(suggestSimilar('--atus', ['status', 'hiatus']), '');
+    assert.equal(
+      suggestSimilar('--statu', ['status', '--status', 'hiatus']),
+      '\n(Did you mean --status?)',
+    );
+  });
+
+  test('when unknown command starts with -- then do not fabricate suggestion from subcommands', () => {
+    const program = new Command();
+    program.command('status');
+    program.command('hiatus');
+    program.helpOption(false);
+    const suggestion = getSuggestion(program, '--atus');
+    assert.equal(suggestion, null);
   });
 });
