@@ -9,11 +9,18 @@ jobs:
   test:
     name: Test on node ${{ matrix.node-version }} and ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    # Preproduction versions (especially alpha) may break for reasons beyond our control. Run the tests but do not fail the workflow.
+    continue-on-error: ${{ matrix.preproduction || false }}
     strategy:
       fail-fast: false
       matrix:
         node-version: [22.x, 24.x, 26.x]
         os: [ubuntu-latest, windows-latest, macos-latest]
+        include:
+          # Latest node, not yet LTS. Need to use number to get alpha version too (`latest` would return latest stable).
+          - node-version: 27.x
+            os: ubuntu-latest
+            preproduction: true
 
     steps:
     - name: Checkout repository
@@ -25,6 +32,7 @@ jobs:
       with:
         cache: 'npm'
         node-version: ${{ matrix.node-version }}
+        allow-alpha: ${{ matrix.preproduction || false }}
     # Use separate run commands so command status handled correctly on Windows
     - run: npm ci
     - run: npm test
