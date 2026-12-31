@@ -45,6 +45,23 @@ expectType<commander.Command>(
 );
 expectType<string | undefined>(program.version());
 
+// usePackageJson
+expectType<commander.Command>(program.usePackageJson('path/to/package'));
+expectType<commander.Command>(
+  program.usePackageJson({
+    name: 'my-app',
+    version: '1.0.0',
+    bin: 'path/to/bin',
+    description: 'my description',
+  }),
+);
+expectType<commander.Command>(
+  program.usePackageJson({
+    bin: { 'my-app': 'path/to/bin' },
+  }),
+);
+expectType<commander.Command>(program.usePackageJson({})); // fields are optional
+
 // command (and CommandOptions)
 expectType<commander.Command>(program.command('action'));
 expectType<commander.Command>(
