@@ -714,6 +714,7 @@ Usage: pizza [options]
 An application for pizza ordering
 
 Options:
+  -V, --version        output the version number
   -p, --peppers        Add peppers
   -c, --cheese <type>  Add the specified type of cheese (default: "marble")
   -C, --no-cheese      You do not want any cheese
