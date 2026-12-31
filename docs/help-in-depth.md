@@ -52,7 +52,7 @@ program.configureHelp({
 });
 ```
 
-There is built-in support for detecting whether the output has colors, and respecting environment variables for `NO_COLOR`, `FORCE_COLOR`, and `CLIFORCE_COLOR`. The style routines always get called and color is stripped afterwards if needed using `Command.configureOutput().stripColor()`.
+There is built-in support for detecting whether the output has colors, and respecting environment variables for `NO_COLOR`, `FORCE_COLOR`, and `CLICOLOR_FORCE`. The style routines always get called and color is stripped afterwards if needed using `Command.configureOutput().stripColor()`.
 
 This annotated help output shows where the stringify and style routines are used. The first output is for a program with subcommands, and the second output is for a subcommand with arguments. 
 
