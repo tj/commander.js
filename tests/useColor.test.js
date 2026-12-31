@@ -70,9 +70,9 @@ describe('internal useColor environment variable support', () => {
   //
   // Chalk ignores anything except for ints,true,false,empty values. Empty is treated as true.
   // Node looks for 0,1,2,3,true,empty. Empty string is treated as true, and unexpected values as false.
-  // Check 0,1,2,3,true,false,empty. We match Chalk and node behaviour except for empty.
+  // Check 0,1,2,3,true,false. We match Chalk and node behaviour for these values.
   // We ignore empty string, as per force-color.org.
-  // We treat unexpected strings as true, as per force-color.org.
+  // We treat other strings as true, as per force-color.org.
 
   describe('FORCE_COLOR environment variable tests', () => {
     const testCases = [
