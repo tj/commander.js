@@ -4,6 +4,7 @@ import { Command } from 'commander';
 const program = new Command();
 
 program
+  .version('0.0.1')
   .description('An application for pizza ordering')
   .option('-p, --peppers', 'Add peppers')
   .option('-c, --cheese <type>', 'Add the specified type of cheese', 'marble')
