@@ -43,7 +43,7 @@ describe('internal useColor environment variable support', () => {
     assert.equal(useColor(), undefined);
   });
 
-  // https://bixense.com/clicolors/
+  // https://bixense.com/clicolors/ (but we differ on empty value, see below)
 
   test('when CLICOLOR_FORCE defined then returns true', () => {
     process.env.CLICOLOR_FORCE = '1';
@@ -51,7 +51,8 @@ describe('internal useColor environment variable support', () => {
   });
 
   test('when CLICOLOR_FORCE empty then returns true', () => {
-    // Follow original Apple usage and test for existence, don't ignore empty value.
+    // Follow Apple usage and test for existence, although bixense.com says to treat empty as unset.
+    // macOS ls: https://github.com/apple-oss-distributions/file_cmds/blob/659a8a301e2acf0343f8b8673a154a2ca4d07084/ls/ls.c#L215
     process.env.CLICOLOR_FORCE = '';
     assert.equal(useColor(), true);
   });
@@ -65,11 +66,13 @@ describe('internal useColor environment variable support', () => {
 
   // chalk: https://github.com/chalk/supports-color/blob/c214314a14bcb174b12b3014b2b0a8de375029ae/index.js#L33
   // node: https://github.com/nodejs/node/blob/0a00217a5f67ef4a22384cfc80eb6dd9a917fdc1/lib/internal/tty.js#L109
-  // (https://force-color.org recent web page from 2023, does not match major javascript implementations)
+  // https://force-color.org Page created in 2023. Note, does not match chalk and node.
   //
-  // Chalk ignores anything except for 0,1,2,3,4,true,false values.
-  // Node somewhat follows Chalk with 0,1,2,3,true, but treats empty as true and unexpected values as false.
-  // Test the expected Chalk values (which do produce same result in node).
+  // Chalk ignores anything except for ints,true,false,empty values. Empty is treated as true.
+  // Node looks for 0,1,2,3,true,empty. Empty string is treated as true, and unexpected values as false.
+  // Check 0,1,2,3,true,false. We match Chalk and node behaviour for these values.
+  // We ignore empty string, as per force-color.org.
+  // We treat other strings as true, as per force-color.org.
 
   describe('FORCE_COLOR environment variable tests', () => {
     const testCases = [
@@ -79,6 +82,8 @@ describe('internal useColor environment variable support', () => {
       ['1', true],
       ['2', true],
       ['3', true],
+      ['', undefined],
+      ['some string', true],
     ];
     for (const [value, result] of testCases) {
       test(`when FORCE_COLOR=${value} then returns ${result}`, () => {
