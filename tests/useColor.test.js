@@ -50,6 +50,13 @@ describe('internal useColor environment variable support', () => {
     assert.equal(useColor(), true);
   });
 
+  test('when CLICOLOR_FORCE is 0 then returns undefined', () => {
+    // https://bixense.com/clicolors/ : CLICOLOR_FORCE != 0 forces color,
+    // so 0 does not force anything and the tty check decides.
+    process.env.CLICOLOR_FORCE = '0';
+    assert.equal(useColor(), undefined);
+  });
+
   test('when CLICOLOR_FORCE empty then returns true', () => {
     // Follow original Apple usage and test for existence, don't ignore empty value.
     process.env.CLICOLOR_FORCE = '';
